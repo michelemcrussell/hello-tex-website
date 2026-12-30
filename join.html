@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello-Tex: Good trades, good GCs, one local network</title>
+<meta property="og:title" content="Hello-Tex: Good trades, good GCs, one local network"><meta property="og:description" content="San Antonio and the Hill Country. Free to join as a founding member.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12263A;--blue:#174F8C;--amber:#F58220;--ground:#F3F6F8;--line:#D5DEE6;--soft:#4D6072;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--navy);font:18px/1.5 Barlow,"Segoe UI",sans-serif}
+h1,h2,p,ul{margin:0}h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.04;text-wrap:balance}
+.w{max-width:560px;margin:0 auto;padding:0 22px}
+header{background:var(--navy);color:#fff;padding:44px 0 40px}h1{font-size:clamp(44px,12vw,62px)}header p{color:#DCE6EF;font-size:20px;padding-top:16px}
+.brand{display:block;font:700 30px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--amber);padding-bottom:22px}
+h1{overflow-wrap:anywhere}
+main.w{padding:34px 22px 50px}section{padding-bottom:36px}h2{font-size:32px;padding-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border-radius:10px;border:2px solid var(--amber);background:var(--amber);color:var(--navy);font:700 21px Barlow,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;text-align:center;padding:8px 16px}
+.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+label{display:block;font-weight:600;padding-bottom:14px}input,select{display:block;width:100%;min-height:54px;margin-top:6px;border:1px solid #6B7F90;border-radius:8px;padding:0 14px;font:inherit;font-weight:400;background:#fff;color:inherit}
+ul{list-style:none;padding:0}li{border-top:1px solid var(--line);padding:13px 0}li:last-child{border-bottom:1px solid var(--line)}
+.soft{color:var(--soft);font-size:16px;padding-top:12px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.opts{display:grid;gap:10px}.opt{display:block;width:100%;text-align:left;min-height:58px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 18px/1.3 Barlow,"Segoe UI",sans-serif;padding:10px 16px;cursor:pointer}.opt:hover{background:#DFE9F2}.opt:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-bottom:20px}.bar i{display:block;height:8px;border-radius:4px;background:var(--amber)}
+.opts.m{grid-template-columns:1fr 1fr;margin-bottom:16px}.opt[aria-pressed=true]{background:var(--blue);color:#fff}.uc{display:inline-flex;align-items:center;gap:10px;font-weight:700;line-height:1.1}.uc i{flex:none;width:36px;height:40px;background:repeating-linear-gradient(135deg,#F58220 0 7px,#12263A 7px 14px);clip-path:polygon(50% 0,100% 14%,100% 50%,82% 80%,50% 100%,18% 80%,0 50%,0 14%)}.uc{margin:4px 6px 4px 0}
+.back{background:none;border:0;color:var(--blue);font:700 17px Barlow,"Segoe UI",sans-serif;text-decoration:underline;min-height:48px;padding:0;margin-top:8px;cursor:pointer}.ln{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.ln b{text-align:right}h2:focus{outline:0}.err{color:#A32A12;font-weight:600;padding-top:10px}
+</style></head><body>
+<header><div class="w"><b class="brand">Hello-Tex</b><h1 id="h">Good trades. Good GCs. One local network.</h1><p id="lead">For homeowners, GCs and trades in San Antonio and the Hill Country. Joining is free for founding members.</p></div></header>
+<main class="w">
+<section id="iv" aria-live="polite"></section>
+<section><h2>What you get</h2><ul id="get"><li><b>Work that fits.</b> You'll only see jobs in your trade.</li><li><b>Checked people.</b> We'll be checking insurance and licenses.</li><li><b>Your number stays yours.</b> We don't sell it, and vendors can't cold call you here.</li></ul></section>
+<section class="card" id="send"><h2>Send everybody good. Save on verification.</h2><p style="padding-bottom:16px">Every person you send who joins and gets verified earns you a discount on your own verification. There's no limit. Got a ton of good people? Send them all!</p><label>Your name<input id="n" autocomplete="name" maxlength="50"></label><label>Who are they?<select id="ft"></select></label><button class="btn b" id="fwd">Send it to a friend</button><p class="soft" id="msg" role="status">Your name goes on it, so you get the credit.</p></section>
+<p class="soft" id="disc">Discounts count once your friend is verified and apply to your own verification only. They have no cash value. If someone sent you this page, they get a discount when you're verified.</p>
+<p class="soft">Hello-Tex was started by Michele Russell, general contractor, San Antonio. Don't want to hear from us? Tell us and we'll stop.</p>
+</main>
+<script>
+const MAIL='michelemcrussell@gmail.com';   // used until PHONE is filled in
+const PHONE='';   // Michele's new number, digits only with +1, like +12105550100
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),clean=s=>(s||'').replace(/[^\p{L}\p{N} .,'&-]/gu,'').trim().slice(0,40);
+const JOBS=['Appliance installer','Cabinet maker','Carpenter','Cleaner','Concrete contractor','Countertop installer','Deck builder','Designer','Drywall contractor','Electrician','Estimator','Fence builder','Flooring installer','Framer','GC','Glass installer','Handyman','Home inspector','HVAC contractor','Insulation contractor','Landscaper','Mason','Painter','Plumber','Pool builder','Roofer','Siding contractor','Tile setter','Trim carpenter','Welder'];
+const low=t=>/^(GC|HVAC)/.test(t)?t:t.toLowerCase(),great=t=>t?`you're a great ${low(t)}`:"you're great at what you do";
+$('ft').innerHTML='<option value="">Something else</option><option value="home">Homeowner, great client</option><option value="vendor">Vendor or supplier</option>'+JOBS.map(t=>`<option>${t}</option>`).join('');
+const from=clean(q.get('from')),trade=JOBS.find(t=>t.toLowerCase()===(q.get('trade')||'').toLowerCase())||'',special=(n,j)=>j?`${n.split(' ')[0]} joined us during our free Founding special, and we hope you will too!`:'Our free Founding special is on now, and we hope you\'ll join us!';
+if(from){$('h').textContent=`${from} says ${great(trade)}!`;$('lead').textContent=special(from,q.get('in')==='1')+' Hello-Tex is a local network for GCs and trades in San Antonio and the Hill Country.';}
+// Our own outreach: ?trade=plumber   Add &need=1 ONLY when a member really has an open request for that trade
+const WORK={'Appliance installer':'appliance install','Cabinet maker':'cabinet','Carpenter':'carpentry','Cleaner':'cleaning','Concrete contractor':'concrete','Countertop installer':'countertop','Deck builder':'deck','Designer':'design','Drywall contractor':'drywall','Electrician':'electrical','Estimator':'estimating','Fence builder':'fence','Flooring installer':'flooring','Framer':'framing','GC':'GC','Glass installer':'glass','Handyman':'handyman','Home inspector':'inspection','HVAC contractor':'HVAC','Insulation contractor':'insulation','Landscaper':'landscaping','Mason':'masonry','Painter':'painting','Plumber':'plumbing','Pool builder':'pool','Roofer':'roofing','Siding contractor':'siding','Tile setter':'tile','Trim carpenter':'trim','Welder':'welding'};
+const an=t=>(/^[aeiou]|^HVAC/i.test(t)?'an ':'a ')+low(t);
+if(!from&&trade){const need=q.get('need')==='1';$('h').textContent=need?`We have members looking for ${an(trade)}!`:`Looking for more ${WORK[trade]} work?`;$('lead').textContent=(need?'':(trade==='GC'?'Homeowners need good GCs.':`GCs and homeowners need ${an(trade)} they can count on.`)+' ')+'Hello-Tex is a new local network for GCs and trades in San Antonio and the Hill Country. Join free during our Founding special.';}
+// Homeowners: ?for=home   With &from=Name when their contractor sends it
+const home=q.get('for')==='home',homeLead="Come meet more great construction pros! Hello-Tex is a new local network in San Antonio and the Hill Country. Join free as a founding member, and you'll be first in line when homeowner requests open.";
+if(home){$('h').textContent=from?`${from} says you're a great client!`:'Hey, homeowner! Got a project coming up?';$('lead').textContent=homeLead}
+// Vendors: ?for=vendor   Add &up=1 only when one of our pros really named them, or &from=Name when a member sends it
+const vendor=q.get('for')==='vendor';
+if(vendor){$('h').textContent=from?`${from} says your company is great to work with!`:q.get('up')==='1'?'Your company came up with our construction pros!':"Want to meet San Antonio's construction pros?";$('lead').textContent='You should join us! Hello-Tex is a new local network for GCs and trades in San Antonio and the Hill Country, and we want great vendors in from the start.';}
+let joined=false;try{joined=localStorage.getItem('htx-in')==='1'}catch{}
+const sms=(to,b)=>{location.href='sms:'+to+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(b)};
+/* ---- the interview: one question at a time, then a text with the answers ---- */
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ROUTES=[['pro','I do construction work'],['home','I need work done on my home'],['co','My company hires subs'],['ref','I work with builders and homeowners'],['vendor','I sell to contractors'],['job',"I'm looking for a job"]];
+const WANT={t:'What would you like a good deal on?',s:'Pick all you want. We tell vendors how many people asked, never who.',k:'want',multi:['Building supplies','Tile and flooring','Paint','Tools and rentals','Insurance','Payroll or bookkeeping','Website or marketing','Truck wraps and signs','Dumpsters']};
+const who=(co)=>({t:'Last one. Who are you?',f:[['name','Your name','name'],...(co?[['comp','Company name','organization']]:[]),['mail','Email (optional)','email']],need:['name']});
+const PATH={
+pro:{l:"I do construction work",q:[{t:'What do you do?',k:'trade',sel:JOBS},{t:'What do you do best?',s:'Up to 5 things. For a painter, that might be interior paint, cabinets and sheetrock repair.',f:[['best','Your top services','',1]],need:['best']},{t:'Residential, commercial or both?',k:'work',o:['Residential','Commercial','Both']},{t:'Which towns do you work in?',f:[['area','Towns','']],need:['area']},WANT,who(1)]},
+home:{l:"I'm a homeowner",q:[{t:'What do you need done?',f:[['proj','Tell us about the project','',1]],need:['proj']},{t:'When would you like to start?',k:'when',o:['As soon as possible','In 1 to 3 months','Later this year','Just planning']},{t:"What's your budget?",s:"A rough idea is fine. We'll tell you if it's realistic.",k:'bud',o:['Under $5,000','$5,000 to $15,000','$15,000 to $40,000','$40,000 to $75,000','Over $75,000',"I don't know yet"]},{t:"What's your ZIP code?",f:[['zip','ZIP code','postal-code']],need:['zip']},who(0)]},
+co:{l:'My company hires subs',q:[{t:'What kind of company?',k:'kind',o:['General contractor or remodeler','Home builder','Restoration','Property management','Something else']},{t:'Which trades do you need most?',f:[['need','Trades','',1]],need:['need']},{t:'How often do you hire subs?',k:'often',o:['Every week','A few times a month','Now and then']},{t:'Where are your jobs?',f:[['area','Towns','']],need:['area']},WANT,who(1)]},
+ref:{l:'I work with builders and homeowners',q:[{t:'What do you do?',k:'kind',o:['Interior designer or decorator','Real estate agent','Architect or drafter','Something else']},{t:'Which trades do your clients ask for?',f:[['need','Trades','',1]],need:['need']},who(1)]},
+job:{l:"I'm looking for a job",q:[{t:'What job do you want?',k:'kind',o:['Site manager or superintendent','Project manager','Estimator','Carpenter or foreman','Office','Helper or apprentice']},{t:'How much experience do you have?',k:'exp',o:['Just starting','1 to 5 years','More than 5 years']},{t:'Where do you want to work?',f:[['area','Towns','']],need:['area']},who(0)]},
+vendor:{l:'I sell to contractors',q:[{t:'What do you sell?',f:[['need','Products or services','',1]],need:['need']},{t:'What deal could you give members?',s:"It's OK if you don't know yet.",f:[['deal','Your deal (optional)','',1]],need:[]},who(1)]}};
+const LAB={trade:'Trade',best:'Top services',work:'Kind of work',area:'Towns',proj:'Project',when:'Start',bud:'Budget',zip:'ZIP code',kind:'Kind',need:'Trades or products',often:'Hires subs',exp:'Experience',deal:'Deal for members',want:'Wants deals on',name:'Name',comp:'Company',mail:'Email'};
+const GET={home:"<li><b>Pros who've been checked.</b> Only verified pros will be able to answer you.</li><li><b>No surprise phone calls.</b> Your name and number stay private until you say yes.</li><li><b>Up to three qualified replies.</b> You pick who to talk to, or nobody at all.</li>",vendor:"<li><b>A spot on the list while we check you.</b> <span class='uc'><i aria-hidden='true'></i>Verification under construction</span> goes by your name until we're done.</li><li><b>The people who buy what you sell.</b> GCs and trades, all local.</li><li><b>Members reach out to you.</b> They contact you first, so there's no cold calling on either side.</li><li><b>Good service gets noticed.</b> Members rate the deal and how you treated them.</li>",co:"<li><b>The right trade.</b> A painter request goes to painters.</li><li><b>Checked subs.</b> We'll be checking insurance and licenses.</li><li><b>Honest answers.</b> After each job, both sides say how it went.</li>",ref:"<li><b>People you can recommend.</b> We'll be checking insurance and licenses.</li><li><b>The right trade.</b> A painter request goes to painters.</li><li><b>Your number stays yours.</b> We don't sell it.</li>",job:"<li><b>Local jobs.</b> The job board opens after the first builders join.</li><li><b>Quiet if you need it.</b> You'll be able to look without your boss finding out.</li><li><b>Your number stays yours.</b> We don't sell it.</li>",pro:$('get').innerHTML};
+let path=null,A={},st=0;const START="<li><b>One place to start.</b> Answer a few quick questions and we'll take you the right way.</li><li><b>Free for founding members.</b> Homeowners, GCs and trades all join the same way.</li><li><b>Your number stays yours.</b> We don't sell it.</li>";
+function draw(focus){const el=$('iv'),P=PATH[path];let h='';$('get').innerHTML=path?GET[path]:START;$('send').hidden=$('disc').hidden=path==='home'||path==='vendor'||path==='job';
+if(!P)h='<h2 tabindex="-1">What brings you here?</h2><div class="opts">'+ROUTES.map(r=>`<button class="opt" data-p="${r[0]}">${r[1]}</button>`).join('')+'</div>';
+else{const n=P.q.length,Q=P.q[st];h=`<div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${st}"><i style="width:${Math.round((st+.4)/(n+.4)*100)}%"></i></div>`;
+if(Q){h+=`<h2 tabindex="-1">${Q.t}</h2>${Q.s?`<p style="padding-bottom:14px">${Q.s}</p>`:''}`;
+if(Q.o)h+='<div class="opts">'+Q.o.map(o=>`<button class="opt" data-o="${esc(o)}">${o}</button>`).join('')+'</div>';
+if(Q.sel)h+=`<label>Your main trade<select id="f-trade"><option value="">Pick one</option>${Q.sel.map(o=>`<option${A.trade===o?' selected':''}>${o}</option>`).join('')}<option${A.trade==='Something else'?' selected':''}>Something else</option></select></label>`;
+if(Q.f)h+=Q.f.map(f=>`<label>${f[1]}<input id="f-${f[0]}" value="${esc(A[f[0]])}" maxlength="${f[3]?160:60}" autocomplete="${f[2]||'off'}"${f[0]==='mail'?' type="email"':''}${f[0]==='zip'?' inputmode="numeric"':''}></label>`).join('');
+if(Q.multi)h+='<div class="opts m">'+Q.multi.map(o=>`<button class="opt" data-m="${o}" aria-pressed="${(A.want||'').split(', ').includes(o)}">${o}</button>`).join('')+'</div>';
+if(!Q.o)h+='<button class="btn" data-next>Next</button><p class="err" id="er" role="alert"></p>'}
+else h+=`<h2 tabindex="-1">Does this look right?</h2>${Object.keys(LAB).filter(k=>A[k]).map(k=>`<div class="ln"><span>${LAB[k]}</span><b>${esc(A[k])}</b></div>`).join('')}<button class="btn" id="in" style="margin-top:16px">${PHONE?"Text Us: I'm in!":"I'm in! Send it"}</button><p class="soft" id="sent" role="status">This opens ${PHONE?'a text':'an email'} with your answers already in it. You press send. Nothing is saved on this page.</p>${PHONE?'':`<p class="soft">Nothing opened? Email us at ${MAIL}.</p>`}`;
+h+='<button class="back" data-back>Back</button>'}
+el.innerHTML=h;if(focus){el.querySelector('h2').focus({preventScroll:true});el.scrollIntoView({block:'start'})}}
+const step=d=>{st+=d;if(st<0){path=null;A={};st=0}draw(1)};
+const next=()=>{const Q=PATH[path].q[st];if(Q.sel){const v=$('f-trade').value;if(!v){$('er').textContent='Pick the closest one.';return}A.trade=v}
+if(Q.f){Q.f.forEach(f=>A[f[0]]=$('f-'+f[0]).value.trim());const m=Q.need.find(k=>!A[k]);if(m){$('er').textContent='We need this one.';$('f-'+m).focus();return}if(A.name)$('n').value=A.name}step(1)};
+$('iv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.p){path=d.p;st=0;draw(1)}else if('o' in d){A[PATH[path].q[st].k]=d.o;step(1)}else if('m' in d){const w=(A.want||'').split(', ').filter(Boolean),i=w.indexOf(d.m);i<0?w.push(d.m):w.splice(i,1);A.want=w.join(', ');b.setAttribute('aria-pressed',i<0)}else if('next' in d)next();else if('back' in d)step(-1);
+else if(b.id==='in'){joined=true;try{localStorage.setItem('htx-in','1')}catch{}
+$('sent').textContent="Press send and we'll take it from there. Know somebody else who's good? Share it with them, too. Don't see it? Tap the button again.";
+const go=PHONE?t=>sms(PHONE,t):t=>{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent("I'm in! "+(A.name||''))+'&body='+encodeURIComponent(t+'\n\nIt is OK to text me about Hello-Tex at: ')};
+go("Hi, I'm in! "+PATH[path].l+'.\n'+Object.keys(LAB).filter(k=>A[k]).map(k=>LAB[k]+': '+A[k]).join('\n')+(from?'\n'+from+' sent me.':''))}});
+$('iv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();next()}});
+if(home)path='home';else if(vendor)path='vendor';else if(trade){path='pro';A.trade=trade;st=1}
+draw();
+// Referral link we text to people who finished: ?send=1   Add &me=Name to fill in their name
+if(q.get('send')==='1'){joined=true;$('h').textContent='Who else is good?';$('lead').textContent="Send Hello-Tex to everybody you'd put your name on. No limit!";$('n').value=clean(q.get('me'));$('iv').hidden=true;$('get').parentElement.hidden=true;$('send').hidden=$('disc').hidden=false}
+$('fwd').onclick=async()=>{const n=clean($('n').value);if(!n){$('msg').textContent='Put your name in first, so you get the credit.';$('n').focus();return}const f=$('ft').value,u=location.origin+location.pathname+'?from='+encodeURIComponent(n)+(f==='home'?'&for=home':f==='vendor'?'&for=vendor':f?'&trade='+encodeURIComponent(f.toLowerCase()):'')+(joined?'&in=1':''),done=()=>{$('msg').textContent='Thanks! Who else is good?';$('fwd').textContent='Send it to another friend'};
+const start=joined?'I just joined Hello-Tex and think you should too!':'Have you seen Hello-Tex? I think you should join!',lead=joined&&(path==='pro'||q.get('send')==='1')?"I'm excited about getting leads without paying for each one.":'Pros there never pay per lead.';
+const text=f==='home'?`${start} You're a great client, and it's a new local place to meet more good construction pros:`:f==='vendor'?`${start} Your company is great to work with, and it's a new local network for GCs and trades:`:`${start} ${great(f)[0].toUpperCase()+great(f).slice(1)}, and ${lead[0]==='I'?lead:lead[0].toLowerCase()+lead.slice(1)} Founding members join free:`;
+if(navigator.share){try{await navigator.share({text,url:u});done();return}catch(e){if(e.name==='AbortError')return}}
+sms('',text+' '+u);done()};
+</script></body></html>
