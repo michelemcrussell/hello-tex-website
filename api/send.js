@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
   if (b.company_url) return res.status(200).json({ ok: true }); // hidden box that only bots fill in
   if (!/^[a-f0-9]{16}$/.test(b.id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(b.day || '')) return res.status(400).json({ ok: false });
   if (b.kind === 'photo') {
-    if (!/^(logo|pic[1-6])$/.test(b.slot || '') || typeof b.data !== 'string' || b.data.length > 4000000) return res.status(400).json({ ok: false });
+    if (!/^(logo|pic[1-6]|req[1-4])$/.test(b.slot || '') || typeof b.data !== 'string' || b.data.length > 4000000) return res.status(400).json({ ok: false });
     const buf = Buffer.from(b.data, 'base64');
     const ext = buf[0] === 0xff && buf[1] === 0xd8 ? 'jpg' : buf.subarray(1, 4).toString() === 'PNG' ? 'png' : '';
     if (!ext) return res.status(400).json({ ok: false });
