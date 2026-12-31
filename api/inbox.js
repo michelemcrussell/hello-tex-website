@@ -1,22 +1,7 @@
 // Lets one caller read the inbox: a GitHub Actions job in the owner's private inbox repository.
 // The job proves who it is with a short-lived token signed by GitHub, so no password is stored anywhere.
-const crypto = require('crypto');
 const { list, get } = require('@vercel/blob');
-const ISS = 'https://token.actions.githubusercontent.com', AUD = 'hello-tex-inbox', REPO = 'michelemcrussell/hello-tex-inbox';
-const part = s => JSON.parse(Buffer.from(s, 'base64url').toString());
-
-async function allowed(header) {
-  try {
-    const [h, p, sig] = String(header || '').replace(/^Bearer /, '').split('.');
-    if (!sig) return false;
-    const head = part(h), c = part(p), now = Date.now() / 1000;
-    if (head.alg !== 'RS256' || c.iss !== ISS || c.aud !== AUD || !(c.exp > now) || !(c.nbf <= now + 60)) return false;
-    if (String(c.repository).toLowerCase() !== REPO || c.ref !== 'refs/heads/main') return false;
-    const keys = (await (await fetch(ISS + '/.well-known/jwks')).json()).keys;
-    const jwk = keys.find(k => k.kid === head.kid && k.kty === 'RSA');
-    return !!jwk && crypto.verify('RSA-SHA256', Buffer.from(h + '.' + p), crypto.createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(sig, 'base64url'));
-  } catch { return false; }
-}
+const { owner: allowed } = require('./_lib.js');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET' || !(await allowed(req.headers.authorization))) return res.status(404).json({ ok: false });
