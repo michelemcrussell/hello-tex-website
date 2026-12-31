@@ -2,7 +2,7 @@
 const { put } = require('@vercel/blob');
 const L = require('./_lib.js');
 const isReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-const FIELDS = ['path','meet','also','trade','newt','wish','grow','best','yrs','bday','work','area','area2','look','proj','when','bud','zip','kind','need','often','help','hneed','hbud','hwhen','hloc','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','vname','vhow','vreach','okPics','okText','okMail','okWords','promise','priv'];
+const FIELDS = ['path','meet','also','trade','newt','wish','grow','best','yrs','bday','work','area','area2','look','proj','when','bud','zip','kind','need','often','help','hneed','hbud','hwhen','hloc','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','vname','vhow','vreach','okPics','okText','okMail','okWords','promise','priv','bio','cap1','cap2','cap3','cap4','cap5','cap6'];
 const recent = new Map();
 
 function tooMany(ip) { // best effort: resets whenever the server restarts
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
   }
   if (b.kind !== 'join' && b.kind !== 'message') return res.status(400).json({ ok: false });
   const out = { kind: b.kind, received: new Date().toISOString() };
-  for (const k of FIELDS) if (b.data && b.data[k] != null && b.data[k] !== '') out[k] = String(b.data[k]).slice(0, k === 'message' ? 2000 : k === 'area' ? 400 : 300);
+  for (const k of FIELDS) if (b.data && b.data[k] != null && b.data[k] !== '') out[k] = String(b.data[k]).slice(0, k === 'message' ? 2000 : k === 'area' || k === 'bio' ? 400 : 300);
   if (!out.name && !out.message) return res.status(400).json({ ok: false });
   // who's signed in on this device, if anybody. The server says so, not the page
   const me = await L.who(req).catch(() => null);

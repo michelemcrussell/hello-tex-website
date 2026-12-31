@@ -4,7 +4,7 @@ const scrypt = (code, salt) => new Promise((ok, no) => L.crypto.scrypt(code, sal
 const EASY = /^(\d)\1{5}$|^(012345|123456|234567|345678|456789|987654|876543|765432|654321|543210|123123|112233|121212)$/;
 const good = c => /^\d{6}$/.test(c || '');
 const show = me => ({ in: true, code: !!me.acct.hash, linked: me.acct.linked !== false, reset: !!me.sess.reset, profiles: me.acct.profiles.map(({ ref, ...p }) => p) });
-const EDIT = { name: 60, comp: 80, best: 300, area: 400, web: 200 };
+const EDIT = { name: 60, comp: 80, best: 300, area: 400, web: 200, bio: 400 };
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

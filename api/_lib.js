@@ -41,7 +41,7 @@ async function who(req) { // -> {id, acct, etag, sess, path} or null
 async function signOut(req, res) { const p = sessPath(req); if (p) await wipe(p); cookie(res, '', 0); }
 
 // makes the account, or adds this signup to the one they're signed in to
-const KEEP = ['path', 'trade', 'best', 'yrs', 'work', 'area', 'area2', 'look', 'kind', 'need', 'name', 'comp', 'phone', 'mail', 'web', 'priv', 'vname', 'from', 'also'];
+const KEEP = ['path', 'trade', 'best', 'yrs', 'work', 'area', 'area2', 'look', 'kind', 'need', 'name', 'comp', 'phone', 'mail', 'web', 'priv', 'vname', 'from', 'also', 'bio'];
 async function enroll(info, ref, me) {
   const p = { ref, at: new Date().toISOString() }; for (const k of KEEP) if (info[k]) p[k] = String(info[k]).slice(0, 400);
   if (me) { if (me.acct.profiles.length < 6) me.acct.profiles.push(p); await write('acct/' + me.id + '.json', me.acct, { etag: me.etag }); return me.id; }
