@@ -12,9 +12,9 @@ module.exports = async (req, res) => {
     if (/^(un)?share(pic)?$/.test(b.do)) {
       const g = String(b.slug || ''); if (!/^[a-z0-9-]{3,40}$/.test(g)) return res.status(400).json({ ok: false });
       if (b.do === 'share') { await L.write(`share/${g}/page.json`, L.sharePage(b.page || {})); return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/t/' + g }); }
-      if (b.do === 'unshare') { for (const f of ['page.json', 'logo', 'pic1', 'pic2', 'pic3', 'pic4', 'pic5', 'pic6']) await L.wipe(`share/${g}/${f}`); return res.status(200).json({ ok: true }); }
+      if (b.do === 'unshare') { for (const f of ['page.json', 'logo', 'sticker', 'pic1', 'pic2', 'pic3', 'pic4', 'pic5', 'pic6']) await L.wipe(`share/${g}/${f}`); return res.status(200).json({ ok: true }); }
       const p = Buffer.from(String(b.data || ''), 'base64'), jpg = p[0] === 0xff && p[1] === 0xd8, png = p.subarray(1, 4).toString() === 'PNG';
-      if (!/^(logo|pic[1-6])$/.test(b.slot || '') || !(jpg || png)) return res.status(400).json({ ok: false });
+      if (!/^(logo|sticker|pic[1-6])$/.test(b.slot || '') || !(jpg || png)) return res.status(400).json({ ok: false });
       await L.put(`share/${g}/${b.slot}`, p, { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: jpg ? 'image/jpeg' : 'image/png' }); return res.status(200).json({ ok: true });
     }
     if (b.do === 'check') { // does the store really refuse a stale write? Uses a throwaway file, no accounts

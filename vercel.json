@@ -29,6 +29,10 @@
     {
       "source": "/T/:s",
       "destination": "/t.html"
+    },
+    {
+      "source": "/sticker/:s",
+      "destination": "/api/share?s=:s&i=sticker"
     }
   ]
 }
