@@ -12,7 +12,7 @@ main.w{padding-top:26px;padding-bottom:60px}.w{max-width:1040px}h1{padding-botto
 <main class="w" id="m"></main>
 <script src="work.js"></script>
 <script>
-const JOBS=['Appliance installer','Audio and video installer','Cabinet maker','Carpenter','Cleaner','Concrete contractor','Countertop installer','Deck builder','Designer','Drywall contractor','Electrician','Estimator','Fence builder','Flooring installer','Framer','General contractor','Glass installer','Handyman','Home inspector','HVAC contractor','Insulation contractor','Landscaper','Mason','Metal building contractor','Painter','Plumber','Pool builder','Pool service','Roofer','Siding contractor','Tile setter','Trim carpenter','Welder'];
+const JOBS=['Appliance installer','Audio and video installer','Cabinet maker','Carpenter','Cleaner','Concrete contractor','Countertop installer','Deck builder','Designer','Drywall contractor','Electrician','Estimator','Fence builder','Flooring installer','Foundation contractor','Framer','General contractor','Glass installer','Handyman','Home inspector','HVAC contractor','Insulation contractor','Landscaper','Mason','Metal building contractor','Painter','Plumber','Pool builder','Pool service','Roofer','Siding contractor','Tile setter','Tree trimmer','Trim carpenter','Welder'];
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),low=t=>/^HVAC/.test(t)?t:t.toLowerCase(),an=t=>t==='Pool service'?'pool service':(/^[aeiou]|^HVAC/i.test(t)?'an ':'a ')+low(t),slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const yrs=([m,y])=>{const n=new Date();return n.getFullYear()-y-(n.getMonth()+1<m?1:0)};
 /* only real members count here. Samples never do */
