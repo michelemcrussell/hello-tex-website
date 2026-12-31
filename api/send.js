@@ -1,7 +1,7 @@
 // Saves what people send from hello-tex.com into the site's private Vercel Blob store.
 const { put } = require('@vercel/blob');
 const isReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-const FIELDS = ['path','trade','best','yrs','bday','work','area','area2','look','proj','when','bud','zip','kind','need','often','help','hneed','hbud','hwhen','hloc','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','vname','vhow','vreach','okPics','okText','okWords','promise','priv'];
+const FIELDS = ['path','trade','newt','wish','grow','best','yrs','bday','work','area','area2','look','proj','when','bud','zip','kind','need','often','help','hneed','hbud','hwhen','hloc','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','vname','vhow','vreach','okPics','okText','okWords','promise','priv'];
 const recent = new Map();
 
 function tooMany(ip) { // best effort: resets whenever the server restarts
