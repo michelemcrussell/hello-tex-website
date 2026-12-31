@@ -7,6 +7,7 @@ module.exports = async (req, res) => {
     const b = req.body || {}, v = L.contact(b.who), ptr = v && await L.read(L.loginPath(v));
     if (b.do === 'add') { if (ptr) return res.status(200).json({ ok: true, had: true }); await L.enroll(b.info || {}, b.ref || '', null); return res.status(200).json({ ok: true }); }
     if (b.do === 'link') { if (!ptr) return res.status(200).json({ ok: false, why: 'nobody' }); return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/login.html#' + await L.makeLink(ptr.data.id) }); }
+    if (b.do === 'draft') return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/yours.html#' + await L.makeDraft(b.page || {}) });
     if (b.do === 'check') { // does the store really refuse a stale write? Uses a throwaway file, no accounts
       const p = 'check/' + L.token() + '.json', out = {};
       await L.write(p, { n: 1 }, { fresh: 1 }); const one = await L.read(p); out.read = one.data.n === 1; out.etag = !!one.etag;

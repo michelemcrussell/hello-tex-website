@@ -1,6 +1,6 @@
 // Shared by the functions in this folder. Files that start with _ are not web addresses.
 // Accounts live in the site's private Blob store:
-//   acct/ID.json   the member   login/HASH.json  phone or email -> ID   sess/HASH.json  a signed-in device   link/HASH.json  a one-time sign-in link
+//   acct/ID.json   the member   login/HASH.json  phone or email -> ID   sess/HASH.json  a signed-in device   link/HASH.json  a one-time sign-in link   draft/HASH.json  a page we started for somebody
 // Only hashes of passcodes, sessions and links are saved, never the real thing.
 const crypto = require('crypto');
 const { put, get, del } = require('@vercel/blob');
@@ -53,6 +53,12 @@ async function enroll(info, ref, me) {
   await write('acct/' + id + '.json', acct, { fresh: 1 });
   return id;
 }
+// a page we started for somebody, for them to look over. Good for 30 days
+async function makeDraft(d) {
+  const c = (v, n = 80) => String(v || '').replace(/[<>]/g, '').trim().slice(0, n), l = (v, n) => (Array.isArray(v) ? v : []).map(x => c(x)).filter(Boolean).slice(0, n);
+  const page = { trade: c(d.trade), name: c(d.name), comp: c(d.comp), best: l(d.best, 5), work: c(d.work), towns: l(d.towns, 40), mo: +d.mo || 0, yr: c(d.yr, 4), from: c(d.from) };
+  const t = token(); await write('draft/' + sha(t) + '.json', { page, exp: Date.now() + 30 * 864e5 }, { fresh: 1 }); return t;
+}
 async function makeLink(id) { const t = token(); await write('link/' + sha(t) + '.json', { id, exp: Date.now() + 48 * 36e5 }, { fresh: 1 }); return t; }
 
 // proves a caller is a job in the owner's private inbox repository, with a short-lived token signed by GitHub
@@ -70,4 +76,4 @@ async function owner(header) {
     return !!jwk && crypto.verify('RSA-SHA256', Buffer.from(h + '.' + p), crypto.createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(sig, 'base64url'));
   } catch { return false; }
 }
-module.exports = { crypto, sha, token, read, write, wipe, contact, loginPath, sameSite, tooMany, signIn, signOut, who, enroll, makeLink, owner };
+module.exports = { crypto, sha, token, read, write, wipe, contact, loginPath, sameSite, tooMany, signIn, signOut, who, enroll, makeLink, makeDraft, owner };
