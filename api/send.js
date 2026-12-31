@@ -1,7 +1,7 @@
 // Saves what people send from hello-tex.com into the site's private Vercel Blob store.
 const { put } = require('@vercel/blob');
 const isReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-const FIELDS = ['path','trade','best','work','area','proj','when','bud','zip','kind','need','often','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','okText','okWords','priv'];
+const FIELDS = ['path','trade','best','work','area','area2','proj','when','bud','zip','kind','need','often','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','okText','okWords','priv'];
 const recent = new Map();
 
 function tooMany(ip) { // best effort: resets whenever the server restarts
@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
   }
   if (b.kind !== 'join' && b.kind !== 'message') return res.status(400).json({ ok: false });
   const out = { kind: b.kind, received: new Date().toISOString() };
-  for (const k of FIELDS) if (b.data && b.data[k] != null && b.data[k] !== '') out[k] = String(b.data[k]).slice(0, k === 'message' ? 2000 : 300);
+  for (const k of FIELDS) if (b.data && b.data[k] != null && b.data[k] !== '') out[k] = String(b.data[k]).slice(0, k === 'message' ? 2000 : k === 'area' ? 400 : 300);
   if (!out.name && !out.message) return res.status(400).json({ ok: false });
   const ok = await save(`new/${b.day}/${b.id}/info.json`, Buffer.from(JSON.stringify(out, null, 2)), 'application/json');
   return res.status(ok ? 200 : 502).json({ ok });
