@@ -19,6 +19,16 @@
       "source": "/JOIN",
       "destination": "/join.html",
       "permanent": false
+    },
+    {
+      "source": "/truck",
+      "destination": "/join.html?from=Tex&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/TRUCK",
+      "destination": "/join.html?from=Tex&card=1",
+      "permanent": false
     }
   ],
   "rewrites": [
