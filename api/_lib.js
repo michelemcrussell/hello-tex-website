@@ -70,4 +70,4 @@ async function owner(header) {
     return !!jwk && crypto.verify('RSA-SHA256', Buffer.from(h + '.' + p), crypto.createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(sig, 'base64url'));
   } catch { return false; }
 }
-module.exports = { crypto, sha, read, write, wipe, contact, loginPath, sameSite, tooMany, signIn, signOut, who, enroll, makeLink, owner };
+module.exports = { crypto, sha, token, read, write, wipe, contact, loginPath, sameSite, tooMany, signIn, signOut, who, enroll, makeLink, owner };
