@@ -54,10 +54,11 @@ async function enroll(info, ref, me) {
   return id;
 }
 // a page we started for somebody, for them to look over. Good for 30 days
-async function makeDraft(d) {
+async function makeDraft(d, old) { // old = the token of a link to change in place
   const c = (v, n = 80) => String(v || '').replace(/[<>]/g, '').trim().slice(0, n), l = (v, n) => (Array.isArray(v) ? v : []).map(x => c(x)).filter(Boolean).slice(0, n);
-  const page = { trade: c(d.trade), name: c(d.name), comp: c(d.comp), best: l(d.best, 5), work: c(d.work), towns: l(d.towns, 40), mo: +d.mo || 0, yr: c(d.yr, 4), from: c(d.from) };
-  const t = token(); await write('draft/' + sha(t) + '.json', { page, exp: Date.now() + 30 * 864e5 }, { fresh: 1 }); return t;
+  const page = { trade: c(d.trade), name: c(d.name), comp: c(d.comp), best: l(d.best, 5), work: c(d.work), towns: l(d.towns, 40), mo: +d.mo || 0, yr: c(d.yr, 4), from: c(d.from), text: d.text ? 1 : 0 };
+  if (old && !(/^[\w-]{43}$/.test(old) && await read('draft/' + sha(old) + '.json'))) throw new Error('no such draft');
+  const t = old || token(); await write('draft/' + sha(t) + '.json', { page, exp: Date.now() + 30 * 864e5 }, old ? {} : { fresh: 1 }); return t;
 }
 async function makeLink(id) { const t = token(); await write('link/' + sha(t) + '.json', { id, exp: Date.now() + 48 * 36e5 }, { fresh: 1 }); return t; }
 
