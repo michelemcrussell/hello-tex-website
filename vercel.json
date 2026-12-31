@@ -1,5 +1,5 @@
 {
   "redirects": [
-    { "source": "/jason", "destination": "/join.html?from=Jason%20Neill", "permanent": false }
+    { "source": "/jason", "destination": "/join.html?from=Jason%20Neill&card=1", "permanent": false }
   ]
 }
