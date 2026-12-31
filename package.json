@@ -1,0 +1,5 @@
+{
+  "name": "hello-tex-website",
+  "private": true,
+  "dependencies": { "@vercel/blob": "^2.3.0" }
+}

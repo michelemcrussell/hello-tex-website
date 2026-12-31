@@ -1,6 +1,6 @@
-// Saves what people send from hello-tex.com into a private GitHub repository.
-// Needs INBOX_TOKEN (a GitHub token that can write only to that repository) in the Vercel project settings.
-const REPO = process.env.INBOX_REPO || 'michelemcrussell/hello-tex-inbox';
+// Saves what people send from hello-tex.com into the site's private Vercel Blob store.
+const { put } = require('@vercel/blob');
+const isReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const FIELDS = ['path','trade','best','work','area','proj','when','bud','zip','kind','need','often','exp','deal','want','name','comp','phone','mail','web','soc','from','message','reach','okText','okWords','priv'];
 const recent = new Map();
 
@@ -10,22 +10,13 @@ function tooMany(ip) { // best effort: resets whenever the server restarts
   if (recent.size > 5000) recent.clear();
   return list.length > 40;
 }
-async function save(path, base64, message) {
-  for (let i = 0; i < 4; i++) {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
-      method: 'PUT',
-      headers: { Authorization: `Bearer ${process.env.INBOX_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'hello-tex', 'X-GitHub-Api-Version': '2022-11-28' },
-      body: JSON.stringify({ message, content: base64 })
-    });
-    if (r.ok) return true;
-    if (r.status !== 409) { console.error('inbox save failed', r.status); return false; }
-    await new Promise(ok => setTimeout(ok, 300 * (i + 1)));
-  }
-  return false;
+async function save(path, buf, contentType) {
+  try { await put(path, buf, { access: 'private', addRandomSuffix: false, contentType }); return true; }
+  catch (e) { console.error('inbox save failed', e && e.message); return false; }
 }
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const ready = !!process.env.INBOX_TOKEN;
+  const ready = isReady();
   if (req.method === 'GET') return res.status(200).json({ ready });
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   if (!ready) return res.status(503).json({ ok: false });
@@ -40,13 +31,13 @@ module.exports = async (req, res) => {
     const buf = Buffer.from(b.data, 'base64');
     const ext = buf[0] === 0xff && buf[1] === 0xd8 ? 'jpg' : buf.subarray(1, 4).toString() === 'PNG' ? 'png' : '';
     if (!ext) return res.status(400).json({ ok: false });
-    const ok = await save(`new/${b.day}/${b.id}/${b.slot}.${ext}`, buf.toString('base64'), 'New picture');
+    const ok = await save(`new/${b.day}/${b.id}/${b.slot}.${ext}`, buf, ext === 'jpg' ? 'image/jpeg' : 'image/png');
     return res.status(ok ? 200 : 502).json({ ok });
   }
   if (b.kind !== 'join' && b.kind !== 'message') return res.status(400).json({ ok: false });
   const out = { kind: b.kind, received: new Date().toISOString() };
   for (const k of FIELDS) if (b.data && b.data[k] != null && b.data[k] !== '') out[k] = String(b.data[k]).slice(0, k === 'message' ? 2000 : 300);
   if (!out.name && !out.message) return res.status(400).json({ ok: false });
-  const ok = await save(`new/${b.day}/${b.id}/info.json`, Buffer.from(JSON.stringify(out, null, 2)).toString('base64'), b.kind === 'join' ? 'New founding member' : 'New message');
+  const ok = await save(`new/${b.day}/${b.id}/info.json`, Buffer.from(JSON.stringify(out, null, 2)), 'application/json');
   return res.status(ok ? 200 : 502).json({ ok });
 };
