@@ -54,7 +54,7 @@ const JOBS=['Appliance installer','Audio and video installer','Cabinet maker','C
 const low=t=>/^HVAC/.test(t)?t:t.toLowerCase(),great=t=>t==='Pool service'?"you're great at pool service":t?`you're a great ${low(t)}`:"you're great at what you do";
 $('ft').innerHTML='<option value="">Something else</option><option value="home">Homeowner, great client</option><option value="vendor">Vendor or supplier</option>'+JOBS.map(t=>`<option>${t}</option>`).join('');
 const from=clean(q.get('from')),trade=JOBS.find(t=>t.toLowerCase()===(q.get('trade')||'').toLowerCase().replace(/^gc$/,'general contractor'))||'',special=(n,j)=>j?`${n.split(' ')[0]} joined us during our free Founding special, and we hope you will too!`:'Our free Founding special is on now, and we hope you\'ll join us!';
-if(from){$('h').textContent=`${from} says ${great(trade)}!`;$('lead').textContent=special(from,q.get('in')==='1')+' Hello-Tex is a local referral site for general contractors and trades in San Antonio and the Hill Country.';}
+if(from){$('h').textContent=q.get('vouched')==='1'?`${from} vouches for you!`:`${from} says ${great(trade)}!`;$('lead').textContent=special(from,q.get('in')==='1')+' Hello-Tex is a local referral site for general contractors and trades in San Antonio and the Hill Country.';}
 // Printed cards: &card=1. Anyone may scan one, homeowners too
 if(from&&q.get('card')==='1'){$('h').textContent=`Glad you met ${from}!`;$('lead').textContent="Hello-Tex is a local referral site where homeowners, general contractors and trades in San Antonio and the Hill Country find each other. Our free Founding special is on now, and we hope you'll join us!"}
 // Our own outreach: ?trade=plumber   Add &need=1 ONLY when a member really has an open request for that trade
