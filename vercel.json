@@ -29,6 +29,26 @@
       "source": "/TRUCK",
       "destination": "/join.html?from=Tex&card=1",
       "permanent": false
+    },
+    {
+      "source": "/paint",
+      "destination": "/join.html?from=Tex%20at%20the%20Paint%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/PAINT",
+      "destination": "/join.html?from=Tex%20at%20the%20Paint%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/lumber",
+      "destination": "/join.html?from=Tex%20at%20the%20Lumber%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/LUMBER",
+      "destination": "/join.html?from=Tex%20at%20the%20Lumber%20Counter&card=1",
+      "permanent": false
     }
   ],
   "rewrites": [
