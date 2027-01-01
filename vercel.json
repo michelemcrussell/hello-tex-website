@@ -43,6 +43,10 @@
     {
       "source": "/sticker/:s",
       "destination": "/api/share?s=:s&i=sticker"
+    },
+    {
+      "source": "/tex/:s",
+      "destination": "/tex/:s.html"
     }
   ]
 }
