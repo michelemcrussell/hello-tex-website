@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/jason",
-      "destination": "/join.html?from=Jason%20Neill&card=1",
+      "destination": "/t/gitrdun",
       "permanent": false
     },
     {
       "source": "/JASON",
-      "destination": "/join.html?from=Jason%20Neill&card=1",
+      "destination": "/t/gitrdun",
       "permanent": false
     },
     {
