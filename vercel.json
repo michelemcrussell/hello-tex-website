@@ -49,6 +49,26 @@
       "source": "/LUMBER",
       "destination": "/join.html?from=Tex%20at%20the%20Lumber%20Counter&card=1",
       "permanent": false
+    },
+    {
+      "source": "/phone",
+      "destination": "/phone.html",
+      "permanent": false
+    },
+    {
+      "source": "/PHONE",
+      "destination": "/phone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app",
+      "destination": "/phone.html",
+      "permanent": false
+    },
+    {
+      "source": "/APP",
+      "destination": "/phone.html",
+      "permanent": false
     }
   ],
   "rewrites": [
