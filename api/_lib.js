@@ -62,7 +62,8 @@ async function makeDraft(d, old) { // old = the token of a link to change in pla
   const t = old || token(); await write('draft/' + sha(t) + '.json', { page, exp: Date.now() + 30 * 864e5 }, old ? {} : { fresh: 1 }); return t;
 }
 const word = (v, n = 80) => String(v || '').replace(/[<>]/g, '').trim().slice(0, n), words = (v, n) => (Array.isArray(v) ? v : []).map(x => word(x)).filter(Boolean).slice(0, n);
-const sharePage = d => ({ name: word(d.name, 40), trade: word(d.trade), bio: word(d.bio, 400), best: words(d.best, 10), work: word(d.work), towns: words(d.towns, 40), yrs: word(d.yrs, 20), logo: d.logo ? 1 : 0, v: Date.now(), pics: words(d.pics, 12), verified: d.verified ? 1 : 0, from: word(d.from, 40), vouch: word(d.vouch, 40), draft: d.draft ? 1 : 0 });
+const revs = v => (Array.isArray(v) ? v : []).slice(0, 12).map(r => ({ q: word(r?.q, 420), who: word(r?.who, 60), stars: Math.min(5, Math.max(1, Math.round(Number(r?.stars)) || 1)) })).filter(r => r.q);
+const sharePage = d => ({ name: word(d.name, 40), trade: word(d.trade), bio: word(d.bio, 400), best: words(d.best, 10), work: word(d.work), towns: words(d.towns, 40), yrs: word(d.yrs, 20), logo: d.logo ? 1 : 0, v: Date.now(), pics: words(d.pics, 12), verified: d.verified ? 1 : 0, from: word(d.from, 40), vouch: word(d.vouch, 40), jwd: Math.min(999, Math.max(0, Math.floor(Number(d.jwd)) || 0)), revs: revs(d.revs), draft: d.draft ? 1 : 0 });
 async function makeLink(id) { const t = token(); await write('link/' + sha(t) + '.json', { id, exp: Date.now() + 48 * 36e5 }, { fresh: 1 }); return t; }
 
 // proves a caller is a job in the owner's private inbox repository, with a short-lived token signed by GitHub
