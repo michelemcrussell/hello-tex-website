@@ -8,6 +8,11 @@ module.exports = async (req, res) => {
     if (b.do === 'add') { if (ptr) return res.status(200).json({ ok: true, had: true }); await L.enroll(b.info || {}, b.ref || '', null); return res.status(200).json({ ok: true }); }
     if (b.do === 'link') { if (!ptr) return res.status(200).json({ ok: false, why: 'nobody' }); return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/login.html#' + await L.makeLink(ptr.data.id) }); }
     if (b.do === 'draft') return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/yours.html#' + await L.makeDraft(b.page || {}, b.token) });
+    // a private link that asks one person about another: know.html#TOKEN. Names only, no contact info
+    if (b.do === 'ask') {
+      const c = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 60), ask = { to: c((b.ask || {}).to), from: c((b.ask || {}).from) }; if (!ask.to || !ask.from) return res.status(400).json({ ok: false });
+      const t = L.token(); await L.write('know/' + L.sha(t) + '.json', { ask, exp: Date.now() + 30 * 864e5 }, { fresh: 1 }); return res.status(200).json({ ok: true, link: 'https://www.hello-tex.com/know.html#' + t });
+    }
     // a member's own page, for their sticker: hello-tex.com/t/SLUG. share = the words, sharepic = one picture, unshare = take it down
     if (/^(un)?share(pic)?$/.test(b.do)) {
       const g = String(b.slug || ''); if (!/^[a-z0-9-]{3,40}$/.test(g)) return res.status(400).json({ ok: false });
