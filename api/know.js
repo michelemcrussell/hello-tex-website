@@ -11,7 +11,7 @@ const voted = async (voter, target) => { const p = 'vote/' + L.sha(voter + '|' +
 const thumb = (b, dup) => {
   const why = c(b.why, 900);
   if (dup) return ` VOTED ON THEM BEFORE, DO NOT COUNT. This time: thumbs ${b.thumb}. Why: ${why || '(blank)'}.`;
-  if (b.thumb === 'up') return ` THUMBS UP${b.how === 'Friend or family' ? ', FRIEND OR FAMILY, DO NOT COUNT' : b.how === 'Heard about them' ? ', NOT FIRSTHAND, DO NOT COUNT' : ''}. Why: ${why || '(blank)'}. ${b.okWords ? 'OK to use their words and first name.' : 'NOT OK to quote.'}`;
+  if (b.thumb === 'up') return ` THUMBS UP. Why: ${why || '(blank)'}. ${b.okWords ? 'OK to use their words and first name.' : 'NOT OK to quote.'}`;
   if (b.thumb === 'down') return ` THUMBS DOWN, PRIVATE. ${BAD.includes(b.bad) ? b.bad : 'No reason picked'}. ${b.first === 'heard' ? 'Heard about it, not firsthand' : b.first === 'me' ? 'Happened to them' : 'Firsthand not answered'}. What happened: ${why || '(blank)'}. Proof or police report number: ${c(b.proof, 300) || 'none given'}.`;
   return ' No thumb.';
 };
