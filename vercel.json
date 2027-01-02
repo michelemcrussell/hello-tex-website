@@ -79,6 +79,46 @@
       "source": "/POST",
       "destination": "/post.html",
       "permanent": false
+    },
+    {
+      "source": "/plumb",
+      "destination": "/join.html?from=Tex%20at%20the%20Plumbing%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/PLUMB",
+      "destination": "/join.html?from=Tex%20at%20the%20Plumbing%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/electric",
+      "destination": "/join.html?from=Tex%20at%20the%20Electric%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/ELECTRIC",
+      "destination": "/join.html?from=Tex%20at%20the%20Electric%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/tile",
+      "destination": "/join.html?from=Tex%20at%20the%20Tile%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/TILE",
+      "destination": "/join.html?from=Tex%20at%20the%20Tile%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/tacos",
+      "destination": "/join.html?from=Tex%20at%20the%20Taco%20Counter&card=1",
+      "permanent": false
+    },
+    {
+      "source": "/TACOS",
+      "destination": "/join.html?from=Tex%20at%20the%20Taco%20Counter&card=1",
+      "permanent": false
     }
   ],
   "rewrites": [
