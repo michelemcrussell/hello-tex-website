@@ -119,6 +119,16 @@
       "source": "/TACOS",
       "destination": "/join.html?from=Tex%20at%20the%20Taco%20Counter&card=1",
       "permanent": false
+    },
+    {
+      "source": "/community",
+      "destination": "/community.html",
+      "permanent": false
+    },
+    {
+      "source": "/help-out",
+      "destination": "/community.html",
+      "permanent": false
     }
   ],
   "rewrites": [
