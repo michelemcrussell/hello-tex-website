@@ -69,6 +69,16 @@
       "source": "/APP",
       "destination": "/phone.html",
       "permanent": false
+    },
+    {
+      "source": "/post",
+      "destination": "/post.html",
+      "permanent": false
+    },
+    {
+      "source": "/POST",
+      "destination": "/post.html",
+      "permanent": false
     }
   ],
   "rewrites": [
