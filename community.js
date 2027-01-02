@@ -2,6 +2,7 @@
 // Only add dates confirmed on the organizer's or the City's page. No parties, candidates or campaigns.
 const TODAY=(/[?&]on=(\d{4}-\d\d-\d\d)/.exec(location.search)||[])[1]||new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
 const EVENTS=[
+{a:'2027-01-13',b:'2027-01-13',t:'The Faces of Entrepreneurship',p:'A DreamWeek morning for people who own a business, or want to. Free headshots, good talks and people worth meeting, 10:00 to 1:00.',w:'Rendon Entrepreneurial Center, 2612 W. Southcross Blvd. It’s free, but save your spot, and sign up early for the headshot.',u:'https://dreamweek.org/event/faces-of-entrepreneurship/',l:'Save Your Spot'},
 {a:'2027-01-15',b:'2027-01-31',t:'DreamWeek San Antonio',p:'Seventeen days of talks, service days, music and shared tables, all over the city.',w:'Most events are free. Sign up online.',u:'https://dreamweek.org/schedule/',l:'See the Schedule'},
 {a:'2027-01-18',b:'2027-01-18',t:'Martin Luther King Jr. March',p:'One of the largest in America. Line up from 9:00, and step off at 10:00 in the morning.',w:'Dr. Martin Luther King Jr. Academy, 3501 Martin Luther King Jr. Drive, to Pittman-Sullivan Park',u:'https://www.sa.gov/Directory/Initiatives/MLK/Events/March'},
 {a:'2027-02-01',b:'2027-02-28',t:'Black History Month',p:'Learn the stories of the people who built this city.',w:'San Antonio African American Community Archive and Museum',u:'https://www.saaacam.org/',l:'Visit SAAACAM'},
